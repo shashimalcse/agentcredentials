@@ -1,33 +1,133 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import EntryList from '../../components/EntryList.astro';
+import { topicById } from '../../data/topics';
 import { formatDate, getWriting } from '../../lib/content';
+import { url } from '../../lib/url';
 
-const entries = (await getWriting()).map((e) => ({
-  href: `/writing/${e.id}/`,
-  tag: e.data.kind,
-  title: e.data.title,
-  description: e.data.description,
-  meta: formatDate(e.data.date),
-  draft: e.data.draft,
-}));
+const entries = await getWriting();
 ---
 
-<Base title="Writing" description="Essays and notes on verifiable credentials for AI agents.">
-  <PageHead
-    slot="top"
-    eyebrow="Writing"
-    title="Essays and notes"
-    lede="Opinions, comparisons and lessons from building credential systems for agents."
-  />
-  <section class="container list">
-    <EntryList entries={entries} empty="The first essays are on their way. Follow along via RSS." />
+<Base title="Writing" description="Essays and explainers on identity and access management for AI agents.">
+  <section slot="top" class="container head">
+    <h1>Writing</h1>
   </section>
+
+  <div class="container list">
+    {
+      entries.length === 0 ? (
+        <p class="empty">The first essays are on their way. Follow along via RSS.</p>
+      ) : (
+        <ul class="entries">
+          {entries.map((e) => (
+            <li>
+              <a href={url(`/writing/${e.id}/`)}>
+                <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time>
+                <span class="entries__main">
+                  <span class="entries__title">
+                    {e.data.title}
+                    {e.data.draft && <span class="entries__draft">Draft</span>}
+                  </span>
+                  <span class="entries__desc">{e.data.description}</span>
+                  <span class="entries__meta">
+                    {e.data.kind} · {topicById(e.data.topic).title}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </Base>
 
 <style>
+  .head {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
   .list {
+    max-width: 808px;
+    margin-left: auto;
+    margin-right: auto;
     padding-bottom: 112px;
+  }
+  .head {
+    max-width: 808px;
+  }
+  .empty {
+    margin: 0;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .entries li {
+    border-bottom: 1px solid var(--line);
+  }
+  .entries a {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+  }
+  .entries a:hover {
+    color: inherit;
+  }
+  .entries a:hover .entries__title {
+    color: var(--cobalt);
+  }
+  time {
+    padding-top: 3px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .entries__main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .entries__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .entries__draft {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--coral-tint);
+    color: var(--coral-ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    vertical-align: middle;
+  }
+  .entries__desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .entries__meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .entries a {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
   }
 </style>

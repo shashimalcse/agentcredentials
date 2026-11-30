@@ -8,8 +8,6 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  /** Colour fade behind the header and first section. On by default. */
-  glow?: boolean;
   /** Open Graph type; articles also get their publish date. */
   type?: 'website' | 'article';
   published?: Date;
@@ -23,14 +21,13 @@ interface Props {
 const {
   title,
   description = site.description,
-  glow = true,
   type = 'website',
   published,
   image = site.image,
   imageAlt = site.imageAlt,
   schema = [],
 } = Astro.props;
-const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · Verifiable credentials for AI agents`;
+const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = new URL(url('/'), Astro.site).href;
 const imageUrl = new URL(url(image), Astro.site).href;
@@ -115,7 +112,6 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="top">
-      {glow && <div class="glow" aria-hidden="true"><div class="glow__color"></div><div class="glow__dots"></div></div>}
       <Header />
       <slot name="top" />
     </div>
@@ -143,29 +139,5 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
   }
   .top {
     position: relative;
-  }
-  .glow {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 860px;
-    pointer-events: none;
-  }
-  .glow__color,
-  .glow__dots {
-    position: absolute;
-    inset: 0;
-  }
-  .glow__color {
-    background:
-      radial-gradient(38% 55% at 8% 8%, rgb(36 72 224 / 0.3), transparent 70%),
-      radial-gradient(34% 50% at 46% 0%, rgb(124 58 237 / 0.24), transparent 70%),
-      radial-gradient(36% 55% at 92% 14%, rgb(242 100 61 / 0.26), transparent 70%),
-      radial-gradient(32% 45% at 74% 62%, rgb(18 165 148 / 0.22), transparent 70%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
-  }
-  .glow__dots {
-    background-image: radial-gradient(rgb(10 10 11 / 0.13) 1px, transparent 1.2px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.9), transparent 75%);
   }
 </style>

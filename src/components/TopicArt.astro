@@ -1,0 +1,413 @@
+---
+/**
+ * A small looping animation for each topic on the home page. Decorative: the topic's
+ * title and summary say the same in words. Stands still with prefers-reduced-motion.
+ */
+import type { TopicId } from '../data/topics';
+
+interface Props {
+  topic: TopicId;
+}
+
+const { topic } = Astro.props;
+---
+
+<div class="art" aria-hidden="true">
+  {
+    topic === 'vc-for-ai-agents' && (
+      <div class="vc">
+        <div class="vc__card">
+          <p class="vc__label">Agent credential</p>
+          <div class="vc__rows">
+            <div class="vc__row"><span class="vc__key">name</span><span class="vc__val">Ada's agent<span class="vc__redact" /></span></div>
+            <div class="vc__row"><span class="vc__key">operator</span><span class="vc__val">Ada Lovelace<span class="vc__redact" /></span></div>
+            <div class="vc__row vc__row--keep"><span>age_over_18</span><span>true</span></div>
+            <div class="vc__row"><span class="vc__key">agent_id</span><span class="vc__val">agt_7Hk2pQ<span class="vc__redact" /></span></div>
+          </div>
+        </div>
+        <div class="vc__ok">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+          store.example verified
+        </div>
+      </div>
+    )
+  }
+  {
+    topic === 'agent-identity' && (
+      <div class="id">
+        <div class="id__card">
+          <div class="id__who">
+            <span class="id__name">Ada's agent</span>
+            <span class="id__status">
+              <span class="id__active">active · 3 sites</span>
+              <span class="id__revoked">revoked</span>
+            </span>
+          </div>
+          <span class="id__track"><span class="id__knob" /></span>
+        </div>
+        <div class="id__deny">tickets.example → rejected: agent revoked</div>
+      </div>
+    )
+  }
+  {
+    topic === 'delegation-and-authorization' && (
+      <div class="dg">
+        <div class="dg__line" />
+        <div class="dg__nodes">
+          <div class="dg__node"><span class="dg__mark dg__mark--person">A</span><span>Ada</span></div>
+          <div class="dg__node">
+            <span class="dg__mark dg__mark--agent">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3" /><path d="M12 3v4M9 12h.01M15 12h.01" /></svg>
+            </span>
+            <span>Agent</span>
+          </div>
+          <div class="dg__node">
+            <span class="dg__mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 9h18" /></svg>
+            </span>
+            <span>Site</span>
+            <span class="dg__ok">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+            </span>
+          </div>
+        </div>
+        <span class="dg__grant">tickets:hold · 1 day</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .art {
+    height: 340px;
+    border-radius: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .art > div {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* VC: the wallet hides every claim except the one asked for. */
+  .vc__card {
+    width: 300px;
+    max-width: calc(100% - 40px);
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -24px rgb(10 10 11 / 0.35);
+  }
+  .vc__label {
+    margin: 0 0 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .vc__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .vc__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+  .vc__key {
+    color: var(--muted);
+  }
+  .vc__val {
+    position: relative;
+  }
+  .vc__redact {
+    position: absolute;
+    inset: 2px -4px;
+    border-radius: 4px;
+    background: #dcdce1;
+    transform-origin: left;
+    animation: redact 6s ease-in-out infinite;
+  }
+  .vc__row--keep {
+    color: var(--cobalt-ink);
+    animation: keep 6s ease-in-out infinite;
+  }
+  .vc__row--keep span:last-child {
+    font-weight: 500;
+  }
+  .vc__ok {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    animation: pop 6s ease-in-out infinite;
+  }
+  @keyframes redact {
+    0%, 22% { transform: scaleX(0); }
+    34%, 86% { transform: scaleX(1); }
+    96%, 100% { transform: scaleX(0); }
+  }
+  @keyframes keep {
+    0%, 22% { background: transparent; }
+    34%, 86% { background: var(--cobalt-tint); }
+    96%, 100% { background: transparent; }
+  }
+  @keyframes pop {
+    0%, 44% { opacity: 0; transform: translateY(8px); }
+    54%, 86% { opacity: 1; transform: none; }
+    96%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* Agent identity: revoke the agent, and the next request fails. */
+  .id {
+    gap: 16px;
+  }
+  .id__card,
+  .id__deny {
+    width: 320px;
+    max-width: calc(100% - 40px);
+    box-sizing: border-box;
+  }
+  .id__card {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .id__who {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .id__name {
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .id__status {
+    position: relative;
+    height: 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .id__active,
+  .id__revoked {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+  .id__active {
+    color: var(--teal-ink);
+    animation: showA 6s ease-in-out infinite;
+  }
+  .id__revoked {
+    color: var(--coral-ink);
+    opacity: 0;
+    animation: showB 6s ease-in-out infinite;
+  }
+  .id__track {
+    flex: none;
+    width: 42px;
+    height: 24px;
+    border-radius: 99px;
+    background: var(--ink);
+    padding: 3px;
+    box-sizing: border-box;
+    animation: track 6s ease-in-out infinite;
+  }
+  .id__knob {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background: #fff;
+    transform: translateX(18px);
+    animation: knob 6s ease-in-out infinite;
+  }
+  .id__deny {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--coral-tint);
+    color: var(--coral-ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0;
+    animation: deny 6s ease-out infinite;
+  }
+  @keyframes knob {
+    0%, 38% { transform: translateX(18px); }
+    46%, 90% { transform: translateX(0); }
+    98%, 100% { transform: translateX(18px); }
+  }
+  @keyframes track {
+    0%, 38% { background: var(--ink); }
+    46%, 90% { background: #c9c9d1; }
+    98%, 100% { background: var(--ink); }
+  }
+  @keyframes showA {
+    0%, 38% { opacity: 1; }
+    44%, 92% { opacity: 0; }
+    98%, 100% { opacity: 1; }
+  }
+  @keyframes showB {
+    0%, 40% { opacity: 0; }
+    46%, 90% { opacity: 1; }
+    96%, 100% { opacity: 0; }
+  }
+  @keyframes deny {
+    0%, 56% { opacity: 0; transform: translateY(6px); }
+    62%, 90% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; }
+  }
+
+  /* Delegation: a narrow grant travels from the person to the agent to the site. */
+  .dg {
+    padding: 0 40px;
+    box-sizing: border-box;
+  }
+  .dg__line {
+    position: absolute;
+    left: 76px;
+    right: 76px;
+    /* Through the middle of the icons, which sit 14px above centre to make room for their names. */
+    top: calc(50% - 14px);
+    border-top: 1.5px dashed #c9c9d1;
+  }
+  .dg__nodes {
+    position: absolute;
+    inset: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dg__node {
+    position: relative;
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .dg__mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid #d9d9de;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+  .dg__mark--person {
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .dg__mark--agent {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .dg__ok {
+    position: absolute;
+    top: -6px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    background: var(--cobalt);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: arrive 6s ease-in-out infinite;
+  }
+  .dg__grant {
+    position: absolute;
+    /* Rides just above the icons. */
+    top: calc(50% - 64px);
+    left: 76px;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--cobalt);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 12px;
+    animation: travel 6s ease-in-out infinite;
+  }
+  @keyframes travel {
+    0% { left: 76px; opacity: 0; }
+    8% { left: 76px; opacity: 1; }
+    32%, 46% { left: 50%; opacity: 1; }
+    72%, 86% { left: calc(100% - 76px); opacity: 1; }
+    96%, 100% { left: calc(100% - 76px); opacity: 0; }
+  }
+  @keyframes arrive {
+    0%, 70% { opacity: 0; transform: scale(0.6); }
+    76%, 88% { opacity: 1; transform: scale(1); }
+    96%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* Reduced motion: show each animation's end state, standing still. */
+  @media (prefers-reduced-motion: reduce) {
+    .vc__redact {
+      transform: scaleX(1);
+    }
+    .vc__row--keep {
+      background: var(--cobalt-tint);
+    }
+    .vc__ok,
+    .id__deny,
+    .dg__ok {
+      opacity: 1;
+    }
+    .id__active {
+      opacity: 0;
+    }
+    .id__revoked {
+      opacity: 1;
+    }
+    .id__knob {
+      transform: none;
+    }
+    .id__track {
+      background: #c9c9d1;
+    }
+    .dg__grant {
+      left: calc(100% - 76px);
+    }
+  }
+</style>

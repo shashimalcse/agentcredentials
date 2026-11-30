@@ -1,6 +1,6 @@
 # agentcredentials.dev
 
-A field guide to verifiable credentials for AI agents. Built with [Astro](https://astro.build) and MDX.
+A field guide to identity and access management for AI agents. Built with [Astro](https://astro.build) and MDX.
 
 ## Commands
 
@@ -18,7 +18,7 @@ Learn is switched off until there is content. To turn it on, rename `src/pages/_
 `learn` and add it back to `nav` in `src/data/site.ts`.
 
 
-- Essays and notes: `src/content/writing/<slug>.mdx`
+- Essays and notes: `src/content/writing/<slug>.mdx`, with a `topic` from `src/data/topics.ts`
 - Guides: `src/content/learn/<slug>.mdx`
 
 Front matter is validated by `src/content.config.ts`. Set `draft: true` to keep a
@@ -31,16 +31,16 @@ with a Draft badge.
 |---|---|
 | `src/styles/global.css` | Design tokens (ink, greys, the four credential colours) and shared styles |
 | `src/data/` | Site config and navigation, credentials and use cases, the specs list |
-| `src/components/HeroArt.astro` | Abstract hero art (decorative) |
-| `src/components/FlowDemo.astro` | Home demo: chat with the agent, plus the wallets, issuer and verifiers |
-| `src/data/story.ts` | The demo conversation, entry by entry |
-| `src/scripts/flow-demo.ts` | Demo playback: typing, approvals, wallet highlights, replay |
+| `src/data/topics.ts` | The topics. An article joins one with `topic` (and `order` for its place in the reading list) |
+| `src/components/TopicArt.astro` | The looping animation beside each topic on the home page |
+| `src/pages/topics/` | The topics list and the VC for AI agents page |
+| `src/components/FlowDemo.astro`, `src/data/story.ts` | The old home-page chat demo. No page uses it now; kept as the diagram style reference |
 | `src/pages/a2wp.astro`, `src/components/A2wpDemo.astro` | A2WP page and its animated exchange (entries in `src/data/a2wp.ts`) |
 | `src/lib/sd-jwt.ts` | SD-JWT decoding used by `/tools/sd-jwt-decoder/` |
 
-The demo ships fully played out, so it reads correctly without JavaScript and with
-`prefers-reduced-motion`. It plays only while on screen. Edit the conversation in
-`src/data/story.ts`; wallet highlights refer to entries by `id`.
+A topic with no published article shows as "Coming soon" on the home page, the topics list and
+the footer. The A2WP diagram ships fully played out, so it reads correctly without JavaScript and
+with `prefers-reduced-motion`, and plays only while on screen.
 
 ## Deploying
 
