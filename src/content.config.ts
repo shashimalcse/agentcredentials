@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { topicIds } from './data/topics';
 
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writing' }),
@@ -8,6 +9,10 @@ const writing = defineCollection({
     title: z.string(),
     description: z.string(),
     kind: z.enum(['Essay', 'Explainer', 'Comparison', 'Notes']),
+    /** One of the topics in src/data/topics.ts. */
+    topic: z.enum(topicIds),
+    /** Position in the topic's "Read in order" list. Lower comes first. */
+    order: z.number().optional(),
     date: z.coerce.date(),
     /** Drafts render in `astro dev` only. */
     draft: z.boolean().default(false),

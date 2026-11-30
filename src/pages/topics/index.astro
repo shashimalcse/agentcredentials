@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics, topicPath } from '../../data/topics';
+import { getTopicCounts } from '../../lib/content';
+import { url } from '../../lib/url';
+
+const counts = await getTopicCounts();
+---
+
+<Base title="Topics" description="The topics this guide covers: VC for AI agents, agent identity, and delegation and authorization.">
+  <section slot="top" class="container head">
+    <h1>Topics</h1>
+  </section>
+
+  <div class="container list">
+    <ul class="topics">
+      {
+        topics.map((t) => {
+          const n = counts.get(t.id) ?? 0;
+          const body = (
+            <>
+              <span class="topics__main">
+                <span class="topics__title">{t.title}</span>
+                <span class="topics__summary">{t.summary}</span>
+              </span>
+              <span class="topics__meta">{n > 0 ? `${n} ${n === 1 ? 'article' : 'articles'} →` : 'Coming soon'}</span>
+            </>
+          );
+          return <li>{n > 0 ? <a href={url(topicPath(t.id))}>{body}</a> : <div class="topics__soon">{body}</div>}</li>;
+        })
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .list {
+    padding-bottom: 112px;
+  }
+  .topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .topics li {
+    border-bottom: 1px solid var(--line);
+  }
+  .topics a,
+  .topics__soon {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 0;
+  }
+  .topics__main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .topics__title {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .topics__summary {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .topics__meta {
+    flex: none;
+    padding-top: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .topics__soon .topics__title {
+    color: var(--text);
+  }
+</style>

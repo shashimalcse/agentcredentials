@@ -9,6 +9,8 @@ export async function GET(context: APIContext) {
   const writing = (await getWriting()).filter((e) => !e.data.draft);
 
   const pages = [
+    ['Topics', '/topics/', 'The topics this guide covers: VC for AI agents, agent identity, and delegation and authorization.'],
+    ['VC for AI agents', '/topics/vc-for-ai-agents/', 'Agent credentials, wallets, selective disclosure and A2WP, with the articles in reading order.'],
     ['A2WP', '/a2wp/', 'A2WP, the Agent-to-Wallet Protocol: how an AI agent asks a credential wallet to act for it.'],
     ['Specs', '/specs/', 'The standards behind verifiable credentials, and the emerging work for agents.'],
     ['SD-JWT decoder', '/tools/sd-jwt-decoder/', 'Decode an SD-JWT and see which claims it discloses. Runs entirely in the browser.'],
@@ -19,7 +21,7 @@ export async function GET(context: APIContext) {
     '',
     `> ${site.description}`,
     '',
-    `Written by ${site.author} (${site.authorUrl}). Topics: verifiable credentials for AI agents, SD-JWT VC, Delegate SD-JWT, OpenID4VCI, OpenID4VP, credential wallets for agents, and A2WP.`,
+    `Written by ${site.author} (${site.authorUrl}). Topics: identity and access management for AI agents, verifiable credentials for AI agents, agent identity, delegation and authorization, SD-JWT VC, Delegate SD-JWT, OpenID4VCI, OpenID4VP, credential wallets for agents, and A2WP.`,
     '',
     '## Writing',
     '',
