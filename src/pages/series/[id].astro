@@ -1,0 +1,182 @@
+---
+import Base from '../../layouts/Base.astro';
+import { series as allSeries } from '../../data/series';
+import { topicById, topicPath } from '../../data/topics';
+import { formatDate, getSeriesWriting } from '../../lib/content';
+import { url } from '../../lib/url';
+
+// A series gets a page once it has an article (drafts count in `astro dev`).
+export async function getStaticPaths() {
+  const paths = [];
+  for (const s of allSeries) {
+    const parts = await getSeriesWriting(s.id);
+    if (parts.length) paths.push({ params: { id: s.id }, props: { series: s, parts } });
+  }
+  return paths;
+}
+
+const { series, parts } = Astro.props;
+---
+
+<Base title={`${series.title} series`} description={series.summary}>
+  <section slot="top" class="container head">
+    <p class="crumb"><a href={url('/writing/')}>Writing</a> / Series</p>
+    <h1>{series.title}</h1>
+    <p class="summary">{series.summary}</p>
+    {
+      series.spec && (
+        <p class="spec">
+          Follows <a href={series.spec.href}>{series.spec.name}</a>
+        </p>
+      )
+    }
+  </section>
+
+  <div class="container list">
+    <ol class="parts">
+      {
+        parts.map((e, i) => (
+          <li>
+            <a href={url(`/writing/${e.id}/`)}>
+              <span class="parts__n">{e.data.part ?? i + 1}</span>
+              <span class="parts__main">
+                <span class="parts__title">
+                  {e.data.title}
+                  {e.data.draft && <span class="parts__draft">Draft</span>}
+                </span>
+                <span class="parts__desc">{e.data.description}</span>
+                <span class="parts__meta">
+                  {e.data.kind} · {formatDate(e.data.date)} · {topicById(e.data.topic).title}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="topics">
+      Each part also sits under its topic:{' '}
+      {
+        [...new Set(parts.map((e) => e.data.topic))].map((t, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={url(topicPath(t))}>{topicById(t).title}</a>
+          </>
+        ))
+      }.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .head,
+  .list {
+    max-width: 808px;
+  }
+  .head {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+  .crumb {
+    margin: 0 0 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .crumb a {
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .summary {
+    margin: 20px 0 0;
+    font-size: 19px;
+    color: var(--text);
+  }
+  .spec {
+    margin: 16px 0 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .spec a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .list {
+    padding-bottom: 112px;
+  }
+  .parts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .parts li {
+    border-bottom: 1px solid var(--line);
+  }
+  .parts a {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+  }
+  .parts a:hover {
+    color: inherit;
+  }
+  .parts a:hover .parts__title {
+    color: var(--cobalt);
+  }
+  .parts__n {
+    flex: none;
+    width: 24px;
+    padding-top: 3px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .parts__main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .parts__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .parts__draft {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--coral-tint);
+    color: var(--coral-ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    vertical-align: middle;
+  }
+  .parts__desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .parts__meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .topics {
+    margin: 28px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .topics a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

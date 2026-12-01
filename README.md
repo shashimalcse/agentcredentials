@@ -19,6 +19,9 @@ Learn is switched off until there is content. To turn it on, rename `src/pages/_
 
 
 - Essays and notes: `src/content/writing/<slug>.mdx`, with a `topic` from `src/data/topics.ts`
+  - Part of a series? Add `series` (from `src/data/series.ts`) and `part`. The article still sits under
+    its topic; the series gets a page at `/series/<id>/` once it has an article, and each part links
+    to the others.
 - Guides: `src/content/learn/<slug>.mdx`
 
 Front matter is validated by `src/content.config.ts`. Set `draft: true` to keep a
@@ -32,6 +35,7 @@ with a Draft badge.
 | `src/styles/global.css` | Design tokens (ink, greys, the four credential colours) and shared styles |
 | `src/data/` | Site config and navigation, credentials and use cases, the specs list |
 | `src/data/topics.ts` | The topics. An article joins one with `topic` (and `order` for its place in the reading list) |
+| `src/data/series.ts` | Article series, such as AAuth |
 | `src/components/TopicArt.astro` | The looping animation beside each topic on the home page |
 | `src/pages/topics/` | The topics list and the VC for AI agents page |
 | `src/components/FlowDemo.astro`, `src/data/story.ts` | The old home-page chat demo. No page uses it now; kept as the diagram style reference |

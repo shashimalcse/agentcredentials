@@ -1,0 +1,198 @@
+---
+/**
+ * A topic's page, for every topic with an article. VC for AI agents has its own page
+ * (vc-for-ai-agents.astro), with the A2WP diagram.
+ */
+import Base from '../../layouts/Base.astro';
+import { topics } from '../../data/topics';
+import { seriesById, seriesPath } from '../../data/series';
+import { getTopicWriting } from '../../lib/content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const t of topics) {
+    if (t.id === 'vc-for-ai-agents') continue;
+    const articles = await getTopicWriting(t.id);
+    if (articles.length) paths.push({ params: { id: t.id }, props: { topic: t, articles } });
+  }
+  return paths;
+}
+
+const { topic, articles } = Astro.props;
+const seriesHere = [...new Set(articles.flatMap((e) => (e.data.series ? [e.data.series] : [])))].map(seriesById);
+---
+
+<Base title={topic.title} description={topic.summary}>
+  <section slot="top" class="container head">
+    <p class="crumb"><a href={url('/topics/')}>Topics</a> / {topic.title}</p>
+    <h1>{topic.title}</h1>
+    <p class="summary">{topic.summary}</p>
+    <ul class="chips" aria-label="Standards">
+      {topic.standards.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <div class="container">
+    {
+      seriesHere.length > 0 && (
+        <section class="block" aria-labelledby="series">
+          <h2 id="series">Series</h2>
+          <ul class="series">
+            {seriesHere.map((s) => (
+              <li>
+                <a href={url(seriesPath(s.id))}>
+                  <span class="series__title">{s.title} series</span>
+                  <span class="series__summary">{s.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="block block--last" aria-labelledby="read">
+      <h2 id="read">Read in order</h2>
+      <ol class="reading">
+        {
+          articles.map((e, i) => (
+            <li>
+              <a href={url(`/writing/${e.id}/`)}>
+                <span class="reading__n">{i + 1}</span>
+                <span>
+                  {e.data.title}
+                  {e.data.series && (
+                    <span class="reading__series">
+                      {seriesById(e.data.series).title}
+                      {e.data.part && `, part ${e.data.part}`}
+                    </span>
+                  )}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-top: 80px;
+    padding-bottom: 56px;
+  }
+  .crumb {
+    margin: 0 0 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .crumb a {
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .summary {
+    margin: 20px 0 0;
+    font-size: 19px;
+    color: var(--text);
+  }
+  .chips {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips li {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .block {
+    padding-bottom: 72px;
+  }
+  .block--last {
+    padding-bottom: 112px;
+  }
+  .block h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .series {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .series a {
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .series a:hover {
+    border-color: var(--ink);
+    color: inherit;
+  }
+  .series__title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .series__summary {
+    font-size: 15px;
+    color: var(--text);
+  }
+  .reading {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .reading li {
+    border-bottom: 1px solid var(--line);
+  }
+  .reading a {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .reading__n {
+    flex: none;
+    width: 24px;
+    padding-top: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .reading__series {
+    margin-left: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+</style>

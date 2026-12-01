@@ -26,13 +26,13 @@ export const topics: Topic[] = [
     id: 'agent-identity',
     title: 'Agent identity',
     summary: 'Registration, workload identity, attestation and revocation for agents.',
-    standards: ['Dynamic Client Registration', 'SPIFFE', 'Client attestation', 'Token Status List'],
+    standards: ['AAuth', 'Dynamic Client Registration', 'SPIFFE', 'Client attestation', 'Token Status List'],
   },
   {
     id: 'delegation-and-authorization',
     title: 'Delegation and authorization',
     summary: 'Token exchange, on-behalf-of, scopes, consent and MCP authorization for agents.',
-    standards: ['Token Exchange · RFC 8693', 'Transaction Tokens', 'RAR · RFC 9396', 'MCP authorization'],
+    standards: ['AAuth', 'Token Exchange · RFC 8693', 'Transaction Tokens', 'RAR · RFC 9396', 'MCP authorization'],
   },
 ];
 

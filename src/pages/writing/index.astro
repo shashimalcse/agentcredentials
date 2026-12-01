@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { topicById } from '../../data/topics';
+import { seriesById } from '../../data/series';
 import { formatDate, getWriting } from '../../lib/content';
 import { url } from '../../lib/url';
 
@@ -30,6 +31,7 @@ const entries = await getWriting();
                   <span class="entries__desc">{e.data.description}</span>
                   <span class="entries__meta">
                     {e.data.kind} · {topicById(e.data.topic).title}
+                    {e.data.series && ` · ${seriesById(e.data.series).title} series${e.data.part ? `, part ${e.data.part}` : ''}`}
                   </span>
                 </span>
               </a>
