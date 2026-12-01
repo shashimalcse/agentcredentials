@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import { getWriting } from '../../lib/content';
+import { seriesById, seriesPath } from '../../data/series';
+import { getSeriesWriting, getWriting } from '../../lib/content';
 
 export async function getStaticPaths() {
   const entries = await getWriting();
@@ -10,6 +11,22 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+// The series this article belongs to, with every part, for the links above and below it.
+const seriesId = entry.data.series;
+const series = seriesId
+  ? {
+      title: seriesById(seriesId).title,
+      href: seriesPath(seriesId),
+      part: entry.data.part,
+      parts: (await getSeriesWriting(seriesId)).map((e) => ({
+        title: e.data.title,
+        href: `/writing/${e.id}/`,
+        part: e.data.part,
+        current: e.id === entry.id,
+      })),
+    }
+  : undefined;
 ---
 
 <Article
@@ -19,6 +36,7 @@ const { Content } = await render(entry);
   back={{ href: '/writing/', label: 'Writing' }}
   date={entry.data.date}
   draft={entry.data.draft}
+  series={series}
 >
   <Content />
 </Article>

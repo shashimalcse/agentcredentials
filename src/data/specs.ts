@@ -91,6 +91,12 @@ export const specGroups: SpecGroup[] = [
         body: 'IETF draft',
         href: 'https://www.ietf.org/archive/id/draft-senarath-a2wp-01.html',
       },
+      {
+        name: 'AAuth',
+        summary: 'An authorization protocol for agents: agent identity, access to resources and identity claims, over signed HTTP requests.',
+        body: 'IETF draft',
+        href: 'https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/',
+      },
     ],
   },
 ];

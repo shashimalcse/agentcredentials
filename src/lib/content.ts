@@ -15,6 +15,14 @@ export async function getTopicWriting(topic: string) {
   );
 }
 
+/** A series' articles by part number (then oldest first). */
+export async function getSeriesWriting(series: string) {
+  const entries = (await getWriting()).filter((e) => e.data.series === series);
+  return entries.sort(
+    (a, b) => (a.data.part ?? Infinity) - (b.data.part ?? Infinity) || a.data.date.valueOf() - b.data.date.valueOf(),
+  );
+}
+
 /** Article counts per topic. A topic with none is "Coming soon". */
 export async function getTopicCounts() {
   const counts = new Map<string, number>();
